@@ -1,0 +1,15 @@
+name: monthly-frog
+on:
+  schedule:
+    - cron: "0 11 1 * *"   # 11:00 UTC on the 1st
+  workflow_dispatch:        # manual test button
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node post-frog.mjs
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
