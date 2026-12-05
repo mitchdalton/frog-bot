@@ -16,7 +16,7 @@ const photo = taxon.default_photo;
 const summary = (taxon.wikipedia_summary ?? "").replace(/<[^>]+>/g, "").split(". ")[0];
 
 const embed = {
-  title: `🐸 ${taxon.preferred_common_name ?? frog.sci}`,
+  title: `${taxon.preferred_common_name ?? frog.sci}`,
   description: `*${taxon.name}*\n\n${summary}.`,
   image: { url: photo.medium_url.replace("medium", "large") },
   fields: [
@@ -29,9 +29,21 @@ const embed = {
   url: `https://www.inaturalist.org/taxa/${id}`,
 };
 
-const res = await fetch(WEBHOOK, {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ embeds: [embed] }),
+const month = (d) => d.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+const thisMonth = month(now);
+const nextMonth = month(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)));
+
+const send = async (payload) => {
+  const res = await fetch(WEBHOOK, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(`Discord ${res.status}: ${await res.text()}`);
+};
+
+await send({
+  content: `${thisMonth}'s frog of the month is the`,
+  embeds: [embed],
 });
-if (!res.ok) throw new Error(`Discord ${res.status}: ${await res.text()}`);
+await send({ content: `Stay tuned for ${nextMonth}'s frog of the month!` });
