@@ -19,6 +19,9 @@ const embed = {
   title: `${taxon.preferred_common_name ?? frog.sci}`,
   description: `*${taxon.name}*\n\n${summary}.`,
   image: { url: photo.medium_url.replace("medium", "large") },
+  
+  /*
+  
   fields: [
     { name: "Fun facts", value: frog.facts.map(f => `• ${f}`).join("\n") },
     ...(taxon.conservation_status
@@ -26,7 +29,9 @@ const embed = {
       : []),
   ],
   footer: { text: `Photo: ${photo.attribution} · via iNaturalist` },
-  url: `https://www.inaturalist.org/taxa/${id}`,
+  url: `https://www.inaturalist.org/taxa/${id}`, 
+  
+  */
 };
 
 const month = (d) => d.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
