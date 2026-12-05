@@ -1,14 +1,6 @@
 const WEBHOOK = process.env.DISCORD_WEBHOOK_URL;
 
-const FROGS = [
-  { sci: "Dendrobates tinctorius", facts: [
-    "Wild individuals get their toxins from diet; captive-bred ones are non-toxic.",
-    "Each frog's back pattern is unique."] },
-  { sci: "Agalychnis callidryas", facts: [
-    "Bright red eyes flash open to startle predators.",
-    "Sleeps pressed flat against a leaf, hiding its colors."] },
-  // add more
-];
+import { FROGS } from "./frogs.mjs";
 
 const now = new Date();
 const frog = FROGS[(now.getUTCFullYear() * 12 + now.getUTCMonth()) % FROGS.length];
