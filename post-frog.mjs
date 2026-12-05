@@ -48,7 +48,8 @@ const send = async (payload) => {
 };
 
 await send({
-  content: `${thisMonth}'s frog of the month is the`,
-  embeds: [embed],
+  content: `${thisMonth}'s frog of the month is the ${taxon.preferred_common_name ?? frog.sci}!`,
+  //embeds: [embed],
 });
+await send ({ content: { url: photo.medium_url.replace("medium", "large") } });
 await send({ content: `Stay tuned for ${nextMonth}'s frog of the month!` });
